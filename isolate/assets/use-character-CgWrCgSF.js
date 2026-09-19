@@ -1,0 +1,1 @@
+import{f as t,b as e,d as s}from"./index-BcFGEmS7.js";function u(){const{isAuthenticated:a}=t(),r=e(s.characters.getMyCharacter,a?{}:"skip");return{isLoading:a&&r===void 0,character:r??null}}export{u};
