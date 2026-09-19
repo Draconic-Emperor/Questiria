@@ -3,6 +3,7 @@ import { v } from "convex/values";
 import {
   ACHIEVEMENTS,
   DIFFICULTIES,
+  achievementProgress,
   dayKey,
   levelFromTotalXp,
   rankFromLevel,
@@ -243,7 +244,8 @@ export const completeQuest = mutation({
     const unlocked: CompleteQuestResult["unlockedAchievements"] = [];
     for (const def of ACHIEVEMENTS) {
       if (ownedIds.has(def.id)) continue;
-      if (achievementUnlocked(def.id, stats)) {
+      const progress = achievementProgress(def.id, stats);
+      if (progress && progress.current >= progress.goal) {
         await ctx.db.insert("achievements", {
           userId,
           achievementId: def.id,
@@ -266,29 +268,3 @@ export const completeQuest = mutation({
     };
   },
 });
-
-function achievementUnlocked(
-  id: string,
-  stats: { totalQuests: number; level: number; streak: number; totalXp: number },
-): boolean {
-  switch (id) {
-    case "first-quest":
-      return stats.totalQuests >= 1;
-    case "first-level-up":
-      return stats.level >= 2;
-    case "quest-apprentice":
-      return stats.totalQuests >= 10;
-    case "quest-master":
-      return stats.totalQuests >= 50;
-    case "streak-3":
-      return stats.streak >= 3;
-    case "streak-7":
-      return stats.streak >= 7;
-    case "streak-30":
-      return stats.streak >= 30;
-    case "xp-collector":
-      return stats.totalXp >= 1000;
-    default:
-      return false;
-  }
-}
