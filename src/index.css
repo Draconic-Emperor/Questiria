@@ -152,13 +152,26 @@
   );
 }
 
-/* Faint System-style grid backdrop */
+/* Faint System-style grid backdrop.
+   Implemented as a fixed ::before decoration layer so the mask (which fades
+   the grid toward the bottom of the viewport) only ever affects the grid
+   itself — never the page content. */
 .system-grid {
+  position: relative;
+  isolation: isolate;
+}
+.system-grid::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image:
     linear-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
   background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, black 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, black 40%, transparent 100%);
 }
 
 /* Gold gradient text */
