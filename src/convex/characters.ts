@@ -83,3 +83,56 @@ export const createCharacter = mutation({
     return characterId;
   },
 });
+
+/**
+ * Edit the current character's identity: name, avatar, and class. Class can
+ * be switched freely (perks apply to future quests only).
+ */
+export const updateCharacter = mutation({
+  args: {
+    name: v.optional(v.string()),
+    avatarId: v.optional(v.string()),
+    classId: v.optional(v.string()),
+  },
+  handler: async (ctx, { name, avatarId, classId }) => {
+    const userId = await getAuthUserId(ctx);
+    if (userId === null) throw new Error("You must be signed in.");
+
+    const character = await ctx.db
+      .query("characters")
+      .withIndex("by_user", (q) => q.eq("userId", userId))
+      .unique();
+    if (!character) throw new Error("Character not found.");
+
+    const patch: Partial<{
+      name: string;
+      avatarId: string;
+      classId: string;
+      updatedAt: number;
+    }> = {};
+
+    if (name !== undefined) {
+      const trimmed = name.trim();
+      if (trimmed.length < 2 || trimmed.length > 24) {
+        throw new Error("Character name must be between 2 and 24 characters.");
+      }
+      patch.name = trimmed;
+    }
+    if (avatarId !== undefined) {
+      if (!AVATARS.some((a) => a.id === avatarId)) {
+        throw new Error("Invalid avatar selection.");
+      }
+      patch.avatarId = avatarId;
+    }
+    if (classId !== undefined) {
+      if (!CLASSES.some((c) => c.id === classId)) {
+        throw new Error("Invalid class selection.");
+      }
+      patch.classId = classId;
+    }
+
+    if (Object.keys(patch).length === 0) return;
+
+    await ctx.db.patch(character._id, { ...patch, updatedAt: Date.now() });
+  },
+});

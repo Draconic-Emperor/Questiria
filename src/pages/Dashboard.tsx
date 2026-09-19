@@ -9,6 +9,7 @@ import { AppShell } from "@/components/AppShell";
 import { CharacterGate } from "@/components/CharacterGate";
 import { GameFeedbackProvider } from "@/components/GameFeedback";
 import { QuestCard, type QuestCardData } from "@/components/QuestCard";
+import { WeeklyChart } from "@/components/WeeklyChart";
 import { api } from "@/convex/_generated/api";
 import { dayKey, formatNumber, levelProgress } from "@/lib/game-core";
 import { useCharacter } from "@/hooks/use-character";
@@ -39,6 +40,7 @@ function StreakWarning() {
 function DashboardContent() {
   const { character } = useCharacter();
   const questsResult = useQuery(api.quests.listQuests, {});
+  const activity = useQuery(api.activity.getActivity, { days: 7 });
   const quests: QuestCardData[] = questsResult?.quests ?? [];
 
   const progress = character ? levelProgress(character.xp) : null;
@@ -142,6 +144,16 @@ function DashboardContent() {
           label="Best Streak"
         />
       </section>
+
+      {/* Weekly XP chart */}
+      {activity && (
+        <WeeklyChart
+          days={activity.days}
+          xp7d={activity.summary.xp7d}
+          quests7d={activity.summary.quests7d}
+          activeDays28={activity.summary.activeDays28}
+        />
+      )}
 
       {/* Quick actions */}
       <nav aria-label="Quick actions" className="grid grid-cols-3 gap-3">
