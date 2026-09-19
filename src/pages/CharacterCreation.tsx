@@ -16,31 +16,31 @@ import { useState } from "react";
 import { Navigate, useNavigate } from "react-router";
 import { toast } from "sonner";
 import { useCharacter } from "@/hooks/use-character";
-import { Loader2 as Spinner } from "lucide-react";
 
 export default function CharacterCreation() {
   const navigate = useNavigate();
   const createCharacter = useMutation(api.characters.createCharacter);
   const { isLoading, character } = useCharacter();
 
-  // Already awakened — send them to the System.
-  if (isLoading) {
-    return (
-      <main className="flex min-h-screen items-center justify-center bg-background">
-        <Spinner className="size-6 animate-spin text-[#d4af37]" />
-      </main>
-    );
-  }
-  if (character !== null) {
-    return <Navigate to="/dashboard" replace />;
-  }
-
+  // All hooks must run unconditionally (before any early returns).
   const [step, setStep] = useState<1 | 2>(1);
   const [name, setName] = useState("");
   const [avatarId, setAvatarId] = useState<string | null>(null);
   const [classId, setClassId] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Already awakened — send them to the System.
+  if (isLoading) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-background">
+        <Loader2 className="size-6 animate-spin text-[#d4af37]" />
+      </main>
+    );
+  }
+  if (character !== null) {
+    return <Navigate to="/dashboard" replace />;
+  }
 
   const nameError =
     name.trim().length === 0
