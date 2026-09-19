@@ -16,6 +16,13 @@ export const roleValidator = v.union(
 );
 export type Role = Infer<typeof roleValidator>;
 
+export const difficultyValidator = v.union(
+  v.literal("easy"),
+  v.literal("medium"),
+  v.literal("hard"),
+);
+export type Difficulty = Infer<typeof difficultyValidator>;
+
 const schema = defineSchema(
   {
     // default auth tables using convex auth.
@@ -32,12 +39,52 @@ const schema = defineSchema(
       role: v.optional(roleValidator), // role of the user. do not remove
     }).index("email", ["email"]), // index for the email. do not remove or modify
 
-    // add other tables here
+    // ------------------------------------------------------------------
+    // ASCENSION game tables
+    // ------------------------------------------------------------------
 
-    // tableName: defineTable({
-    //   ...
-    //   // table fields
-    // }).index("by_field", ["field"])
+    characters: defineTable({
+      userId: v.id("users"),
+      name: v.string(),
+      classId: v.string(),
+      avatarId: v.string(),
+      level: v.number(),
+      xp: v.number(), // total accumulated XP
+      rank: v.string(),
+      streak: v.number(),
+      longestStreak: v.number(),
+      totalQuests: v.number(),
+      totalXp: v.number(),
+      lastCompletionDay: v.optional(v.string()), // UTC day key "YYYY-MM-DD"
+      createdAt: v.number(),
+      updatedAt: v.number(),
+    }).index("by_user", ["userId"]),
+
+    quests: defineTable({
+      userId: v.id("users"),
+      title: v.string(),
+      description: v.string(),
+      difficulty: difficultyValidator,
+      isSystem: v.boolean(),
+      systemKey: v.optional(v.string()),
+      createdAt: v.number(),
+    }).index("by_user", ["userId"]),
+
+    questCompletions: defineTable({
+      userId: v.id("users"),
+      questId: v.id("quests"),
+      day: v.string(), // UTC day key "YYYY-MM-DD"
+      xpAwarded: v.number(),
+      completedAt: v.number(),
+    })
+      .index("by_user_day", ["userId", "day"])
+      .index("by_quest_day", ["questId", "day"]),
+
+    achievements: defineTable({
+      userId: v.id("users"),
+      achievementId: v.string(),
+      unlockedAt: v.number(),
+    }).index("by_user", ["userId"]),
   },
   {
     schemaValidation: false,

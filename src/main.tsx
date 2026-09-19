@@ -14,6 +14,10 @@ const Landing = lazy(() => import("./pages/Landing.tsx"));
 const AuthPage = lazy(() => import("./pages/Auth.tsx"));
 const Dashboard = lazy(() => import("./pages/Dashboard.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
+const CharacterCreation = lazy(() => import("./pages/CharacterCreation.tsx"));
+const Quests = lazy(() => import("./pages/Quests.tsx"));
+const Achievements = lazy(() => import("./pages/Achievements.tsx"));
+const Profile = lazy(() => import("./pages/Profile.tsx"));
 
 // Simple loading fallback for route transitions
 function RouteLoading() {
@@ -122,13 +126,45 @@ createRoot(document.getElementById("root")!).render(
               <Route path="/" element={<Landing />} />
               <Route
                 path="/auth"
-                element={<AuthPage redirectAfterAuth="/dashboard" />}
+                element={<AuthPage redirectAfterAuth="/onboarding" />}
+              />
+              <Route
+                path="/onboarding"
+                element={
+                  <RequireAuth>
+                    <CharacterCreation />
+                  </RequireAuth>
+                }
               />
               <Route
                 path="/dashboard"
                 element={
                   <RequireAuth>
                     <Dashboard />
+                  </RequireAuth>
+                }
+              />
+              <Route
+                path="/quests"
+                element={
+                  <RequireAuth>
+                    <Quests />
+                  </RequireAuth>
+                }
+              />
+              <Route
+                path="/achievements"
+                element={
+                  <RequireAuth>
+                    <Achievements />
+                  </RequireAuth>
+                }
+              />
+              <Route
+                path="/profile"
+                element={
+                  <RequireAuth>
+                    <Profile />
                   </RequireAuth>
                 }
               />

@@ -40,76 +40,84 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-gold: var(--gold);
+  --color-crimson: var(--crimson);
+  --font-display: var(--font-display);
 }
 
-/* CHANGE VALUES FOR THEME */
+/* CHANGE VALUES FOR THEME — ASCENSION: dark fantasy / hunter system */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --radius: 0.5rem;
+  --gold: #d4af37;
+  --crimson: #e0453a;
+  --font-display: "Cinzel", ui-serif, Georgia, serif;
+
+  --background: oklch(0.13 0.012 270);
+  --foreground: oklch(0.95 0.01 90);
+  --card: oklch(0.17 0.014 270);
+  --card-foreground: oklch(0.95 0.01 90);
+  --popover: oklch(0.19 0.016 270);
+  --popover-foreground: oklch(0.95 0.01 90);
+  --primary: oklch(0.78 0.14 85);
+  --primary-foreground: oklch(0.15 0.02 85);
+  --secondary: oklch(0.23 0.02 270);
+  --secondary-foreground: oklch(0.93 0.02 90);
+  --muted: oklch(0.22 0.015 270);
+  --muted-foreground: oklch(0.68 0.02 90);
+  --accent: oklch(0.25 0.03 85);
+  --accent-foreground: oklch(0.95 0.03 90);
+  --destructive: oklch(0.6 0.21 25);
+  --border: oklch(0.95 0.05 85 / 10%);
+  --input: oklch(0.95 0.05 85 / 14%);
+  --ring: oklch(0.78 0.14 85);
+  --chart-1: oklch(0.78 0.14 85);
+  --chart-2: oklch(0.6 0.21 25);
+  --chart-3: oklch(0.68 0.16 250);
+  --chart-4: oklch(0.7 0.15 330);
+  --chart-5: oklch(0.72 0.15 160);
+  --sidebar: oklch(0.16 0.014 270);
+  --sidebar-foreground: oklch(0.95 0.01 90);
+  --sidebar-primary: oklch(0.78 0.14 85);
+  --sidebar-primary-foreground: oklch(0.15 0.02 85);
+  --sidebar-accent: oklch(0.24 0.02 270);
+  --sidebar-accent-foreground: oklch(0.95 0.02 90);
+  --sidebar-border: oklch(0.95 0.05 85 / 10%);
+  --sidebar-ring: oklch(0.78 0.14 85);
 }
 
+/* The dark theme is the app theme; keep .dark identical to :root. */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: oklch(0.13 0.012 270);
+  --foreground: oklch(0.95 0.01 90);
+  --card: oklch(0.17 0.014 270);
+  --card-foreground: oklch(0.95 0.01 90);
+  --popover: oklch(0.19 0.016 270);
+  --popover-foreground: oklch(0.95 0.01 90);
+  --primary: oklch(0.78 0.14 85);
+  --primary-foreground: oklch(0.15 0.02 85);
+  --secondary: oklch(0.23 0.02 270);
+  --secondary-foreground: oklch(0.93 0.02 90);
+  --muted: oklch(0.22 0.015 270);
+  --muted-foreground: oklch(0.68 0.02 90);
+  --accent: oklch(0.25 0.03 85);
+  --accent-foreground: oklch(0.95 0.03 90);
+  --destructive: oklch(0.6 0.21 25);
+  --border: oklch(0.95 0.05 85 / 10%);
+  --input: oklch(0.95 0.05 85 / 14%);
+  --ring: oklch(0.78 0.14 85);
+  --chart-1: oklch(0.78 0.14 85);
+  --chart-2: oklch(0.6 0.21 25);
+  --chart-3: oklch(0.68 0.16 250);
+  --chart-4: oklch(0.7 0.15 330);
+  --chart-5: oklch(0.72 0.15 160);
+  --sidebar: oklch(0.16 0.014 270);
+  --sidebar-foreground: oklch(0.95 0.01 90);
+  --sidebar-primary: oklch(0.78 0.14 85);
+  --sidebar-primary-foreground: oklch(0.15 0.02 85);
+  --sidebar-accent: oklch(0.24 0.02 270);
+  --sidebar-accent-foreground: oklch(0.95 0.02 90);
+  --sidebar-border: oklch(0.95 0.05 85 / 10%);
+  --sidebar-ring: oklch(0.78 0.14 85);
 }
 
 @layer base {
@@ -123,4 +131,123 @@
   [role="button"]:not([disabled]) {
     cursor: pointer;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* ASCENSION custom styles                                             */
+/* ------------------------------------------------------------------ */
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+}
+
+/* Radial gold aura behind hero elements */
+.aura-gold {
+  background: radial-gradient(
+    closest-side,
+    rgba(212, 175, 55, 0.16),
+    rgba(212, 175, 55, 0.05) 55%,
+    transparent 75%
+  );
+}
+
+/* Faint System-style grid backdrop */
+.system-grid {
+  background-image:
+    linear-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 35%, transparent 100%);
+}
+
+/* Gold gradient text */
+.text-gold-gradient {
+  background: linear-gradient(120deg, #f5e08c 0%, #d4af37 45%, #9c7c1e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hairline gold border card */
+.panel {
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  background:
+    linear-gradient(180deg, rgba(212, 175, 55, 0.06), rgba(212, 175, 55, 0.015) 40%),
+    var(--card);
+}
+
+.panel-glow {
+  box-shadow:
+    0 0 0 1px rgba(212, 175, 55, 0.08),
+    0 8px 40px -12px rgba(212, 175, 55, 0.18);
+}
+
+/* XP bar sheen */
+.xp-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.xp-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: xp-sweep 2.4s ease-in-out infinite;
+}
+@keyframes xp-sweep {
+  0%, 60% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Level-up celebration pulse */
+@keyframes level-burst {
+  0% { transform: scale(0.85); opacity: 0; }
+  45% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-level-burst {
+  animation: level-burst 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+@keyframes rune-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-rune-spin {
+  animation: rune-spin 24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-sheen::after,
+  .animate-float-slow,
+  .animate-rune-spin,
+  .animate-level-burst {
+    animation: none;
+  }
+}
+
+/* Custom scrollbar for the dark theme */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.25);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.45);
 }
